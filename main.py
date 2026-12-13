@@ -11,7 +11,7 @@ class Bank:
     try :
         if Path(database).exists():      #if that json file which is in variable databse exists then 
             with open(database) as fs:
-                data = json.loads(fs.read())      ##json ka data covert in python and copy 
+                data = json.loads(fs.read())      ##json ka data covert in python and copy to data(dummy)
         else :
             print("no such file exist")
 
@@ -58,6 +58,60 @@ class Bank:
     
 
 
+    def depositmoney(self):       #acc num and correct pin can deposite money
+        accnumber = input("please tell your account number: ")
+        pin = int(input("please tell your pin : "))
+
+        ##json se phele dummy data me krenge fir usme check krenge correct hai ki nhi
+        #whatever update krenge deposite and update balance
+
+        userdata= [i for i in Bank.data if i['accountNo.'] == accnumber and i['pin'] == pin ]  ##userdata madhe toh user che dtails yenr dictionary madhe pn list chya aat te dic yenr ....ekch dic yenr krn user ek ch asnr na ek acc num cha
+
+        if userdata == False:
+            print("sorry no data found")
+
+        else :
+            amount = int(input("how much you want to deposite : "))
+            if amount > 10000 and amount < 0:
+                print("sorry the amount is too much you can deposite below 10000 and above 0")
+
+            else :
+                userdata[0]['balance'] += amount
+                Bank.__update()
+                bal = userdata[0]['balance']
+                print(f"Deposited successfully and your balance is {bal}")
+
+
+    def withdrawmoney(self):
+        accnumber = input("please tell your acc number: ")
+        pin = int(input("please tell your 4 digit pin : "))
+
+        userdata = [ i for i in Bank.data if i['accountNo.'] == accnumber and i['pin'] == pin]
+
+        if userdata == False:
+            print("sorry data not found")
+
+        else:
+            amount = int(input("how much amount you want to withdraw: "))
+            if amount > userdata[0]['balance'] :
+                print("sorry you don't have that much amount")
+
+            else:
+                userdata [0]['balance'] -= amount
+                Bank.__update()
+                bal = userdata [0]['balance']
+                print(f"amount withdraw successfully and your balance is {bal}")
+
+
+    def showdetails(self):
+        accnumber = input("please tell your acc number: ")
+        pin = int(input("please tell your 4 digit pin : "))
+
+        userdata = [i for i in Bank.data if i['accountNo.'] == accnumber and i['pin'] == pin]
+        print("your details are: \n\n")
+        for i in userdata[0]:
+            print(f"{i} : {userdata[0][i]}")     ##key value
+
 user = Bank()     ##object 
 
 print("press 1 for creating an account")
@@ -71,3 +125,12 @@ check = int(input("tell your response :- "))
 
 if check == 1:
     user.createaccount()
+
+if check == 2:
+    user.depositmoney()
+
+if check == 3:
+    user.withdrawmoney()
+
+if check == 4:
+    user.showdetails()
