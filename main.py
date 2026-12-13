@@ -103,6 +103,8 @@ class Bank:
                 print(f"amount withdraw successfully and your balance is {bal}")
 
 
+
+
     def showdetails(self):
         accnumber = input("please tell your acc number: ")
         pin = int(input("please tell your 4 digit pin : "))
@@ -112,6 +114,51 @@ class Bank:
         for i in userdata[0]:
             print(f"{i} : {userdata[0][i]}")     ##key value
 
+
+    def updatedetails(self):
+        accnumber = input("please tell your acc number: ")
+        pin = int(input("please tell your 4 digit pin : "))
+        
+        userdata = [i for i in Bank.data if i['accountNo.'] == accnumber and i['pin'] == pin]
+
+        if userdata == False:
+            print("no such user found")
+        
+        else:
+
+            print("you cannot change the age, account num, balance")
+
+            print("fill the details for change or leave it empty if no change")
+
+            newdata = {
+                "name" : input("please tell new name or press enter to skip : "),
+                "email" : input("please tell your new email or press enter to skip :"),
+                "pin" : input("please enter new pin or press enter to skip: ")
+            }
+
+            if newdata["name"] == "":                   ##if user ne kuch changes hi kiye skip kiya toh pura data bhr dena
+                newdata["name"] == userdata[0]['name']
+            if newdata["email"] == "":
+                newdata["email"] == userdata[0]['email']
+            if newdata["pin"] == "":
+                newdata["pin"] == userdata[0]['pin']
+
+            newdata['age'] = userdata[0]['age']
+            newdata['accountNo.'] = userdata[0]['accountNo.']
+            newdata['balance'] = userdata[0]['balance']
+
+            if type(newdata['pin']) == str :
+                newdata['pin'] = int(newdata['pin'])
+
+            for i in newdata:
+                if newdata[i] == userdata[0][i]:
+                    continue
+                else:
+                    userdata[0][i] = newdata[i]
+
+            Bank.__update()
+            print("details updated successfully")
+            
 user = Bank()     ##object 
 
 print("press 1 for creating an account")
@@ -134,3 +181,6 @@ if check == 3:
 
 if check == 4:
     user.showdetails()
+
+if check == 5:
+    user.updatedetails()
