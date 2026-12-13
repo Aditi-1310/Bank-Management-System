@@ -158,6 +158,29 @@ class Bank:
 
             Bank.__update()
             print("details updated successfully")
+
+
+
+    def delete(self):
+        accnumber = input("please tell your acc number: ")
+        pin = int(input("please tell your 4 digit pin : "))
+                
+        userdata = [i for i in Bank.data if i['accountNo.'] == accnumber and i['pin'] == pin]
+
+        if userdata == False:
+            print("sorry no such data exists")
+        else :
+            check = input("press Y if want to delete otherwise N:  ")
+
+            if check == "N" or check == 'n':
+                print("bypassed")
+            else:
+                index = Bank.data.index(userdata[0])
+                Bank.data.pop(index)
+                Bank.__update()
+
+
+
             
 user = Bank()     ##object 
 
@@ -184,3 +207,6 @@ if check == 4:
 
 if check == 5:
     user.updatedetails()
+
+if check == 6:
+    user.delete()
